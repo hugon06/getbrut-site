@@ -78,9 +78,34 @@
     form.addEventListener('submit', function (e) {
       if (fallbackPost) return; // let the native POST happen
       e.preventDefault();
+      var data = new FormData(form);
+      // The hidden decoy field: a person never sees it, a bot fills it. Show the
+      // bot the success panel and store nothing.
+      if ((data.get('_honey') || '').trim()) { showSuccess(); return; }
+      var errorBox = document.getElementById('beta-error');
+      function fail(msg, field) {
+        if (errorBox) { errorBox.textContent = msg; errorBox.style.display = 'block'; }
+        if (field) field.focus();
+      }
+      if (errorBox) errorBox.style.display = 'none';
+      // The link to the person's work: "behance.net/x" is fine, a scheme is added.
+      var portfolio = (data.get('portfolio') || '').trim();
+      if (portfolio && !/^https?:\/\//i.test(portfolio)) portfolio = 'https://' + portfolio.replace(/^\/+/, '');
+      if (portfolio.indexOf('.') < 0 || /\s/.test(portfolio)) {
+        fail('Please give one link where we can see your work, like a site, Behance, ArtStation, Instagram or LinkedIn page.', document.getElementById('beta-portfolio'));
+        return;
+      }
+      var firstRun = (data.get('first_run') || '').trim();
+      if (firstRun.length < 40) {
+        fail('Tell us a little more about what you would run first: a couple of sentences about a real project.', document.getElementById('beta-first'));
+        return;
+      }
+      var heard = (data.get('heard_from') || '').trim();
+      var heardWho = (data.get('heard_who') || '').trim();
+      if (heardWho) heard = heard ? heard + ': ' + heardWho : heardWho;
+      data.set('portfolio', portfolio);
       var btn = form.querySelector('button[type="submit"]');
       if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-      var data = new FormData(form);
       // Supabase holds the list the approvals work from, so its answer decides
       // success. 409 = this email already applied (unique index), which is
       // also a success for the visitor.
@@ -92,9 +117,15 @@
           Prefer: 'return=minimal'
         },
         body: JSON.stringify({
-          email: data.get('email'),
-          studio: data.get('studio') || null,
-          first_run: data.get('first_run') || null
+          email: (data.get('email') || '').trim(),
+          full_name: (data.get('full_name') || '').trim(),
+          profession: data.get('profession') || '',
+          portfolio: portfolio,
+          studio: (data.get('studio') || '').trim() || null,
+          seats: data.get('seats') || null,
+          first_run: firstRun,
+          heard_from: heard || null,
+          status: 'pending'
         })
       }).then(function (r) { return r.ok || r.status === 409; })
         .catch(function () { return false; });

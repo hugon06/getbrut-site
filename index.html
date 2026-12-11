@@ -572,32 +572,91 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_next" value="https://getbrut.app/?applied=1#beta">
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-            <div style="display: flex; flex-direction: column; gap: 6px;">
-              <label for="beta-email" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #94908a;">EMAIL *</label>
-              <input id="beta-email" name="email" type="email" required="required" placeholder="you@studio.com" style="background: #100f0d; border: 1px solid #35322c; border-radius: 3px; color: #eae7e0; font-size: 14.5px; padding: 12px 14px; font-family: inherit;">
-            </div>
-            <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-              <div style="flex: 1.4 1 180px; display: flex; flex-direction: column; gap: 6px;">
-                <label for="beta-name" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #94908a;">STUDIO / ARTIST NAME</label>
-                <input id="beta-name" name="studio" type="text" placeholder="your studio" style="background: #100f0d; border: 1px solid #35322c; border-radius: 3px; color: #eae7e0; font-size: 14.5px; padding: 12px 14px; font-family: inherit;">
+            <style>
+              #beta-form .bf-row { display: flex; gap: 14px; flex-wrap: wrap; }
+              #beta-form .bf-field { display: flex; flex-direction: column; gap: 6px; }
+              #beta-form .bf-row > .bf-field { flex: 1 1 180px; min-width: 0; }
+              #beta-form .bf-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #94908a; }
+              #beta-form .bf-label span { color: #6d6961; }
+              #beta-form .bf-hint { font-size: 12px; color: #6d6961; line-height: 1.5; }
+              #beta-form input[type="text"], #beta-form input[type="email"], #beta-form select, #beta-form textarea { background: #100f0d; border: 1px solid #35322c; border-radius: 3px; color: #eae7e0; font-size: 14.5px; padding: 12px 14px; font-family: inherit; }
+              #beta-form select { padding: 12px 10px; }
+              #beta-form textarea { resize: vertical; min-height: 84px; line-height: 1.5; }
+              #beta-form .bf-error { display: none; font-size: 13px; color: #ff8a5c; }
+            </style>
+            <div class="bf-row">
+              <div class="bf-field">
+                <label for="beta-fullname" class="bf-label">FULL NAME *</label>
+                <input id="beta-fullname" name="full_name" type="text" required="required" minlength="2" maxlength="120" autocomplete="name" placeholder="First and last name">
               </div>
-              <div style="flex: 1 1 120px; display: flex; flex-direction: column; gap: 6px;">
-                <label for="beta-seats" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #94908a;">SEATS</label>
-                <select id="beta-seats" name="seats" style="background: #100f0d; border: 1px solid #35322c; border-radius: 3px; color: #eae7e0; font-size: 14.5px; padding: 12px 10px; font-family: inherit;">
+              <div class="bf-field">
+                <label for="beta-email" class="bf-label">EMAIL *</label>
+                <input id="beta-email" name="email" type="email" required="required" autocomplete="email" placeholder="you@studio.com">
+              </div>
+            </div>
+            <div class="bf-row">
+              <div class="bf-field" style="flex: 1.4 1 200px;">
+                <label for="beta-profession" class="bf-label">WHAT YOU DO *</label>
+                <select id="beta-profession" name="profession" required="required">
+                  <option value="" selected disabled>Pick one</option>
+                  <option>Archviz / 3D artist</option>
+                  <option>Architect</option>
+                  <option>Interior or product designer</option>
+                  <option>Studio owner or lead</option>
+                  <option>Filmmaker / motion designer</option>
+                  <option>Art director / photographer</option>
+                  <option>Developer</option>
+                  <option>Student</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="bf-field" style="flex: 1 1 120px;">
+                <label for="beta-seats" class="bf-label">SEATS</label>
+                <select id="beta-seats" name="seats">
                   <option>1</option>
                   <option>2–5</option>
                   <option>5+</option>
                 </select>
               </div>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 6px;">
-              <label for="beta-first" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #94908a;">WHAT WOULD YOU RUN THROUGH IT FIRST? <span style="color: #6d6961;">(OPTIONAL)</span></label>
-              <input id="beta-first" name="first_run" type="text" placeholder="e.g. a 12-shot dusk study for a competition board" style="background: #100f0d; border: 1px solid #35322c; border-radius: 3px; color: #eae7e0; font-size: 14.5px; padding: 12px 14px; font-family: inherit;">
+            <div class="bf-field">
+              <label for="beta-portfolio" class="bf-label">WHERE CAN WE SEE YOUR WORK? *</label>
+              <input id="beta-portfolio" name="portfolio" type="text" inputmode="url" required="required" maxlength="500" autocomplete="url" placeholder="your site, Behance, ArtStation, Instagram or LinkedIn">
+              <div class="bf-hint">Seats are few, and we approve people whose work we can see. One link is enough.</div>
             </div>
+            <div class="bf-field">
+              <label for="beta-studio" class="bf-label">STUDIO OR COMPANY <span>(OPTIONAL)</span></label>
+              <input id="beta-studio" name="studio" type="text" maxlength="160" autocomplete="organization" placeholder="your studio">
+            </div>
+            <div class="bf-field">
+              <label for="beta-first" class="bf-label">WHAT WOULD YOU RUN THROUGH IT FIRST? *</label>
+              <textarea id="beta-first" name="first_run" required="required" minlength="40" maxlength="2000" rows="3" placeholder="e.g. a 12-shot dusk study for a competition board, from my 3ds Max scene"></textarea>
+              <div class="bf-hint">A real project, a couple of sentences. The tools you use today help too.</div>
+            </div>
+            <div class="bf-row">
+              <div class="bf-field">
+                <label for="beta-heard" class="bf-label">HOW DID YOU FIND BRUT? <span>(OPTIONAL)</span></label>
+                <select id="beta-heard" name="heard_from">
+                  <option value="" selected>Pick one</option>
+                  <option>A colleague or a friend</option>
+                  <option>Instagram</option>
+                  <option>YouTube</option>
+                  <option>LinkedIn</option>
+                  <option>An event or a talk</option>
+                  <option>A search</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="bf-field">
+                <label for="beta-heard-who" class="bf-label">WHO OR WHERE <span>(OPTIONAL)</span></label>
+                <input id="beta-heard-who" name="heard_who" type="text" maxlength="160" placeholder="the name of who sent you">
+              </div>
+            </div>
+            <div id="beta-error" class="bf-error" role="alert"></div>
             <div style="font-size: 12.5px; color: #94908a;">Brut runs on <span style="color: #b9b4ab; font-weight: 600;">Windows</span> for now. macOS is planned, and your application keeps its place in line.</div>
             <button type="submit" style="background: var(--accent); color: #141311; border: none; font-weight: 600; font-size: 15.5px; padding: 15px; border-radius: 3px; cursor: pointer; font-family: inherit;">Apply for beta access</button>
             <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: #94908a; cursor: pointer;"><input type="checkbox" name="waitlist" value="yes" style="accent-color: var(--accent); margin-top: 2px;">Also add me to the launch waitlist &amp; changelog</label>
-            <div style="font-size: 12px; color: #6d6961;">We store your email to reply. Nothing else. No newsletter unless you tick one.</div>
+            <div style="font-size: 12px; color: #6d6961;">We keep what you send here to review your application and reply. No newsletter unless you tick one.</div>
           </form>
         <div id="beta-success" style="display: none; flex-direction: column; gap: 14px; padding: 20px 0;">
             <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: var(--accent);">Application received.</div>
